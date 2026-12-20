@@ -1,5 +1,11 @@
 # Development status · 19 December 2026
 
+## UI transformation
+
+See DESIGN_AUDIT.md and design/QA.md for the reference study, production measurements and limitations. The public site, conditional travel passport, welcome and account layouts, customer tickets and staff review screens were redesigned. The journal now includes original editorial notes alongside published database stories. The sample envelope is illustrative. A separate customer route reads authorised itinerary snapshots and the new migration provides an owner-only release schedule. Staff can filter, search or switch to a pipeline within each 30-record page. Status changes still use the existing transactional review function.
+
+The following checkpoint describes the original implementation. The UI update supersedes its visual details, test counts and reveal display scope. Remaining server workflows still require the continuation steps below.
+
 ## Working checkpoint
 
 - Phase 1. Next.js App Router, strict TS, Tailwind, local fonts, Supabase SSR cookies, email auth and recovery, staff TOTP, schema for the requested entities, RLS, private bucket, audit and notification foundations. Some future tables are deliberately staff-read-only until their service workflows exist.

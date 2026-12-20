@@ -1,8 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Answers, Cards, steps, CTA } from "../content";
+import {
+  Answers,
+  Cards,
+  Timeline,
+  Envelope,
+  CTA,
+  Gallery,
+  Journal,
+  Chapter,
+} from "../content";
 import { configured, client } from "@/lib/auth";
 import { authenticate } from "../actions";
+import { Photo, type Scene } from "../photo";
 const legal: Record<string, string> = {
   "privacy-policy":
     "Travel preferences and contact details are collected for trip planning. Add retention periods, processors, contact details and rights procedures before launch.",
@@ -105,36 +115,128 @@ export default async function Page({ params, searchParams }: Props) {
           .eq("published", true)
           .limit(20)
       : null;
+
+  const titles: Record<string, string> = {
+    about: "The art of getting lost.",
+    experiences: "Pick a feeling.",
+    faq: "Before you go.",
+    stories: "The WANDR. Journal",
+    "travel-buddy": "Find your people.",
+    "how-it-works": "You choose the vibe. We choose the destination.",
+    testimonials: "Real stories.",
+    contact: "Get in touch.",
+  };
+  const images: Record<string, Scene> = {
+    about: "road",
+    "travel-buddy": "group",
+    contact: "market",
+    testimonials: "couple",
+  };
   return (
-    <main className="wrap">
-      <h1>{slug.replaceAll("-", " ")}</h1>
-      {legal[slug] && (
-        <strong>
-          Draft template · Requires professional review before commercial launch
-        </strong>
-      )}
-      <p>{pages[slug]}</p>
-      {slug === "stories" &&
-        (stories?.error
-          ? "Cannot load stories. Please retry."
-          : stories?.data?.length
-            ? stories.data.map((s) => (
-                <article key={s.slug}>
-                  <Link href={"/stories/" + s.slug}>{s.title}</Link>
-                </article>
-              ))
-            : "Our first field notes are coming soon.")}
-      {slug === "faq" && <Answers />}
-      {slug === "how-it-works" && <Answers items={steps} />}
-      {slug === "experiences" && <Cards />}
-      {slug === "travel-buddy" ? (
-        <Link className="pill" href="/plan-my-trip?category=buddy">
-          Start a solo enquiry
-        </Link>
-      ) : (
+    <main className="inside">
+      <section className={"shell " + (images[slug] ? "split intro" : "spread")}>
+        {images[slug] && (
+          <figure>
+            <Photo scene={images[slug]} eager />
+          </figure>
+        )}
         <div>
-          <CTA />
+          <Chapter n="W.">{slug.replaceAll("-", " ")}</Chapter>
+          <h1>{titles[slug] || slug.replaceAll("-", " ")}</h1>
+          {legal[slug] && (
+            <strong>
+              Draft template · Requires professional review before commercial
+              launch
+            </strong>
+          )}
+          {pages[slug] && <p>{pages[slug]}</p>}
+          {slug === "travel-buddy" && (
+            <>
+              <h3>How do you travel?</h3>
+              <div className="traits">
+                {["Independent", "Adventurous", "Relaxed", "Social"].map(
+                  (t) => (
+                    <Link
+                      key={t}
+                      href={"/plan-my-trip?category=buddy&personality=" + t}
+                    >
+                      {t} ↗
+                    </Link>
+                  ),
+                )}
+              </div>
+              <p>
+                Choose a travel style to start a solo request. We ask about
+                dates, interests, pace, budget and room sharing. Both travellers
+                must approve a match and agree separately before sharing contact
+                details.
+              </p>
+              <details>
+                <summary>Safety and boundaries</summary>
+                <p>
+                  Keep personal documents private. Meet in public and let a
+                  trusted person know your plans. Raise concerns with your
+                  planner. In-app reporting and blocking are unavailable while
+                  matching is closed.
+                </p>
+              </details>
+            </>
+          )}
+          {slug === "experiences" && (
+            <>
+              <Gallery />
+              <h2>Travel your way.</h2>
+              <Cards />
+            </>
+          )}
+          {slug === "stories" && (
+            <>
+              <Journal />
+              {stories?.error ? (
+                <p>Cannot load published stories. Please retry.</p>
+              ) : (
+                stories?.data?.map((s) => (
+                  <article key={s.slug}>
+                    <Link href={"/stories/" + s.slug}>{s.title} ↗</Link>
+                  </article>
+                ))
+              )}
+            </>
+          )}
+          {slug === "faq" && <Answers />}
+          {slug === "contact" && (
+            <>
+              <p>
+                Already planning a trip? Reply to your planner with the
+                reference on your confirmation ticket.
+              </p>
+              <Link href="/dashboard">Check my trips ↗</Link>
+              <p>
+                <Link href="/faq">Browse support questions ↗</Link>
+              </p>
+            </>
+          )}
+          {slug !== "how-it-works" && (
+            <div className="mt-8">
+              {slug === "travel-buddy" ? (
+                <CTA href="/plan-my-trip?category=buddy">
+                  Start a solo enquiry
+                </CTA>
+              ) : (
+                <CTA />
+              )}
+            </div>
+          )}
         </div>
+      </section>
+      {slug === "how-it-works" && (
+        <>
+          <Timeline />
+          <Envelope />
+          <div className="shell pb-16">
+            <CTA />
+          </div>
+        </>
       )}
     </main>
   );

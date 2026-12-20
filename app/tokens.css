@@ -1,0 +1,45 @@
+@theme {
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+:root {
+  --ink: #0e0e0e;
+  --paper: #f6f3eb;
+  --lime: #d5fc62;
+  --forest: #2f4f3e;
+  --mist: #9aa09b;
+  --white: #fff;
+  --text: var(--ink);
+  --surface: var(--paper);
+  --accent: var(--lime);
+  --error: #902b16;
+  --display: "Montserrat Variable", sans-serif;
+  --body: "Inter Variable", sans-serif;
+  --mono: "Courier New", monospace;
+  --gutter: clamp(18px, 5vw, 120px);
+  --gap: clamp(16px, 2.5vw, 56px);
+  --space: clamp(64px, 9vw, 180px);
+  --max: 1750px;
+  --cols: 4;
+  --radius: 4px;
+  --line: 1px solid color-mix(in srgb, currentColor 27%, transparent);
+  --shadow: 0 20px 40px #0002;
+  --fast: 160ms;
+  --normal: 300ms;
+  --slow: 580ms;
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+  --focus: 3px solid #0072ce;
+  --nav: 10;
+  --overlay: 20;
+}
+@media (min-width: 48rem) {
+  :root {
+    --cols: 8;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --cols: 12;
+  }
+}

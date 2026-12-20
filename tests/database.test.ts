@@ -12,6 +12,11 @@ grant usage on schema auth to authenticated;`);
   await db.exec(
     readFileSync("supabase/migrations/202612190001_foundation.sql", "utf8"),
   );
+  await db.exec(
+    readFileSync("supabase/migrations/202612190004_passport.sql", "utf8"),
+  );
+  const schedule = async () =>
+    (await db.query("select released from my_reveal_schedule()")).rows;
   const [a, b, c] = [1, 2, 3].map(
     (i) => `00000000-0000-4000-8000-00000000000${i}`,
   );
@@ -33,6 +38,7 @@ set role authenticated; set test.uid='${a}'; set test.aal='aal1';`);
   await visible("travel_requests", 1);
   await visible("destinations", 0);
   await visible("trip_reveals", 0);
+  expect(await schedule()).toEqual([{ released: false }]);
   await expect(db.exec("update user_roles set role='admin'")).rejects.toThrow(
     /permission denied/,
   );
@@ -40,7 +46,9 @@ set role authenticated; set test.uid='${a}'; set test.aal='aal1';`);
     "reset role; update trip_reveals set reveal_at=now(); set role authenticated;",
   );
   await visible("trip_reveals", 1);
+  expect(await schedule()).toEqual([{ released: true }]);
   await db.exec(`set test.uid='${b}'`);
+  expect(await schedule()).toEqual([]);
   await visible("trip_reveals", 0);
   await visible("travel_requests", 0);
   await db.exec(`set test.uid='${c}'`);

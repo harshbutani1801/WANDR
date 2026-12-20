@@ -6,3 +6,9 @@ node_modules/
 test-results/
 playwright-report/
 next-env.d.ts
+
+# Intermediate browser captures and local audit traces
+design/pass1/
+design/*-sm.jpg
+design/*/*-sm.jpg
+design/lighthouse*.json

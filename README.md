@@ -1,28 +1,44 @@
 # WANDR.
 
-Working foundation through enquiry review. See [architecture](ARCHITECTURE.md), [status](DEVELOPMENT_STATUS.md) and [release gates](DEPLOYMENT.md).
+**Go somewhere. Know nothing.**
 
-## Local development
+![A mountain road winding through a forest at sunset](public/frames/hero.webp)
 
-Use Node 24 and npm 11. Run `npm ci`, copy `.env.example` to `.env.local`, then run `npm run dev`. Visit http://localhost:3000. Without credentials, public routes and planner preview work. Authentication and submission explicitly report unavailable services.
+## The art of getting lost
 
-For persistence use a new Supabase project. Run the three SQL files in supabase/migrations in filename order as the project database owner. They expect Supabase auth.users, standard roles, auth.uid(), auth.jwt() and storage.buckets. Only in a disposable development database, optionally run supabase/seed.sql for one inactive example. Keep private outside exposed API schemas. Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY and server-only SUPABASE_SERVICE_ROLE_KEY. Restart after changes.
+What if the first question you asked about a trip was *how do I want to feel?*
 
-Enable email confirmation, password auth and TOTP. Configure the Auth site URL, allowed redirects and SMTP. Use the recovery code variable `{{ .Token }}` in the password recovery email. Register and confirm an account. To provision the first operator, check their UUID in Auth and run the following as database owner using that UUID.
+Maybe you want to wake up to rain on a tent. Maybe you want a long train ride, a window seat and a book you never quite get around to reading. Or maybe you just want two days somewhere you’ve never been.
 
-```sql
-update public.user_roles set role='super_admin' where user_id='<verified UUID>';
-```
+WANDR. (pronounced *wander*) is a mystery travel brand starting in Ahmedabad, India. Tell us about the trip you’re craving. We’ll find a place that fits and keep its name a secret until the moment you choose.
 
-Sign in, open Staff workspace and enrol a personal authenticator. Staff policies require aal2. Staff access to all planning preferences is intentional. Use synthetic test data only.
+## You choose the vibe. We choose the destination.
 
-Set RESEND_API_KEY, verified EMAIL_FROM and ADMIN_EMAIL for intake emails. Without these, unsent jobs remain in notification_outbox. A provider ID indicates API acceptance only. WHATSAPP_CONTACT enables a public link using international digits. Other provider variables are reserved for future work.
+| 01 · The mountains | 02 · The coast | 03 · The wild |
+| :--- | :--- | :--- |
+| ![A solo hiker facing the Himalayas](public/frames/ridge.webp) | ![A quiet beach on the Indian coast](public/frames/sea.webp) | ![A tent glowing among the trees](public/frames/camp.webp) |
+| An early start and a long view. | Bare feet and a slow afternoon. | One more night under the stars. |
 
-## Checks
+## How the mystery works
 
-- `npm test` uses disposable PGlite databases with Auth and Storage schema fixtures.
-- `npm run lint`, `npm run typecheck`, `npm run build`.
-- After building, run `npm run e2e` with Microsoft Edge installed and port 3145 free. Tests start a production server and exercise unauthenticated navigation.
-- `npm start` serves the last build on port 3000.
+**01 · Make it yours.** Share your departure city, dates, budget and travel style. Tell us who’s coming, what you need and which places are off the list.
 
-The ridge photograph is AI-generated for this project. The text brief supplied visual direction. No customer images, reviews or activity metrics are seeded.
+**02 · Meet the plan.** A planner puts together a personalised proposal. You see the price, what’s included, the cancellation terms and essential safety and travel requirements before you decide. You can ask for changes.
+
+**03 · Keep the surprise.** Choose a few clues or go in completely blind. After approval and the agreed payment, the team confirms the bookings with each provider.
+
+**04 · Open the envelope.** At the agreed reveal time, discover where you’re headed and what each day has in store.
+
+## Find your people
+
+![Friends sharing a laugh on a road trip](public/frames/group.webp)
+
+Some trips are better alone. Others are better with someone who’s happy to stop for chai every hour.
+
+WANDR. is developing an optional travel buddy experience for solo adults. The idea is to bring people together around shared interests, pace and preferences. Both travellers must approve a match and separately agree to share contact details. Matching hasn’t opened yet.
+
+---
+
+*Somewhere is waiting for you.*
+
+**Let’s WANDR.**

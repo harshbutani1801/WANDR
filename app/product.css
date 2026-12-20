@@ -1,0 +1,275 @@
+input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+textarea,
+select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: white;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid #656862;
+  border-radius: var(--radius);
+  margin-top: 7px;
+  appearance: auto;
+}
+input {
+  accent-color: var(--forest);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+label,
+legend {
+  font-weight: 550;
+}
+form {
+  display: grid;
+  gap: 18px;
+  margin: 1.5rem 0;
+}
+form > * {
+  min-width: 0;
+}
+.panel,
+.ticket,
+.ops article {
+  background: white;
+  padding: clamp(20px, 3vw, 50px);
+  border-top: 4px solid var(--forest);
+  margin-block: 2rem;
+}
+.panel,
+.account,
+.success {
+  width: min(92%, 750px);
+  margin: 6vh auto;
+}
+.panel h1,
+.account h1,
+.questions h1,
+.ops h1,
+.success h1 {
+  font-size: clamp(2rem, 3.65vw, 4.4rem);
+  margin: 1.4rem 0;
+}
+.panel nav a,
+.account a:not(.pill),
+.inside a:not(.cta, .gallery a, .journal a, .directory a) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.inside h1:first-letter,
+.directory h3:first-letter,
+dt:first-letter {
+  text-transform: uppercase;
+}
+.inside h2 {
+  margin: var(--space) 0 2rem;
+}
+.inside .forest h2,
+.inside .reveal h2 {
+  margin-top: 2rem;
+}
+.inside .intro figure {
+  max-height: 78vh;
+}
+.inside .journal {
+  margin-top: 4rem;
+}
+.directory a {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1.5rem;
+}
+.directory span {
+  grid-column: 2;
+}
+.directory svg {
+  grid-column: 3;
+  grid-row: 1;
+}
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.traits a,
+.choice {
+  border: 1px solid #777;
+  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.choice:has(input:checked) {
+  background: var(--lime);
+  border-color: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+.choice figure {
+  width: 64px;
+  height: 58px;
+  flex: none;
+}
+.choice:has(figure) {
+  padding: 5px 12px 5px 9px;
+}
+.passport {
+  display: grid;
+  min-height: 80vh;
+  align-items: start;
+}
+.questions {
+  padding: clamp(26px, 5vw, 96px) var(--gutter);
+  min-width: 0;
+}
+.questions progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  accent-color: var(--forest);
+  margin-top: 10px;
+}
+.questions aside,
+.questions form > span,
+.ops article p {
+  font-size: 0.875rem;
+  color: #45584c;
+}
+.questions fieldset {
+  min-width: 0;
+}
+.questions h1:focus {
+  outline: none;
+}
+.questions label:has(input[type="checkbox"]) {
+  min-height: 44px;
+}
+.questions button[type="button"],
+.account form:last-child button {
+  background: none;
+  border: 1px solid currentColor;
+}
+.feedback:not(:empty),
+[role="alert"] {
+  font-weight: 650;
+  color: var(--error);
+}
+.feedback:empty {
+  display: none;
+}
+.passport-photo {
+  display: none;
+  isolation: isolate;
+  background: var(--forest);
+  color: white;
+}
+.ticket {
+  border-top: 10px solid var(--lime);
+  box-shadow: var(--shadow);
+}
+.ticket strong {
+  display: block;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 2px dashed var(--mist);
+  color: var(--forest);
+}
+.ticket h3 {
+  margin-top: 18px;
+}
+.ops {
+  padding-block: 3rem;
+}
+.ops summary,
+.inside summary {
+  cursor: pointer;
+  padding-block: 15px;
+}
+.ops article {
+  margin-block: 10px;
+  padding: 20px;
+}
+.ops article small {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--forest);
+  color: white;
+}
+.ops p {
+  margin: 0.4rem 0;
+}
+.ops dl > div {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: var(--line);
+  font-size: 0.875rem;
+}
+.ops dt {
+  font-weight: 700;
+}
+.filters,
+.board {
+  display: grid;
+  gap: 14px;
+  margin-block: 24px;
+  align-items: end;
+}
+.board {
+  align-items: start;
+}
+.board h3 {
+  font-size: 1.1rem;
+}
+@media (min-width: 48rem) {
+  .passport {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  }
+  .passport-photo {
+    display: flex;
+    align-items: end;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: var(--gutter);
+  }
+  .passport-photo img {
+    z-index: -2;
+  }
+  .passport-photo:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(transparent 30%, #000e);
+  }
+  .passport-photo h3 {
+    margin-top: 14px;
+  }
+  .filters {
+    grid-template-columns: 2fr 1fr auto;
+  }
+  .board {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .directory a {
+    grid-template-columns: 4% 30% 1fr auto;
+  }
+  .directory span,
+  .directory svg {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

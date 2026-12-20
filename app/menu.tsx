@@ -1,44 +1,54 @@
 "use client";
-import { Menu as Bars, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu as Bars, X } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef } from "react";
+const routes = {
+  "/experiences": "The Experience",
+  "/how-it-works": "How It Works",
+  "/travel-buddy": "Travel Buddy",
+  "/about": "Our Story",
+  "/stories": "Journal",
+  "/dashboard": "My Trips",
+};
 export default function Menu() {
-  const [open, set] = useState(false);
+  const modal = useRef<HTMLDialogElement>(null);
+  const links = (
+    <>
+      {Object.entries(routes).map(([href, label]) => (
+        <Link key={href} href={href} onClick={() => modal.current?.close()}>
+          {label}
+        </Link>
+      ))}
+      <Link
+        className="cta"
+        href="/plan-my-trip"
+        onClick={() => modal.current?.close()}
+      >
+        Plan my trip <ArrowUpRight size={17} />
+      </Link>
+    </>
+  );
   return (
     <>
+      <nav aria-label="Primary">{links}</nav>
       <button
         className="toggle"
-        aria-label="Navigation"
-        aria-expanded={open}
-        onClick={() => set(!open)}
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        onClick={() => modal.current?.showModal()}
       >
-        {open ? <X /> : <Bars />}
+        Menu <Bars />
       </button>
-      <nav
-        className={open ? "open" : ""}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") set(false);
-        }}
-      >
-        {Object.entries({
-          "how-it-works": "How it works",
-          experiences: "Experiences",
-          "travel-buddy": "Travel buddy",
-          faq: "FAQ",
-          login: "Sign in",
-          "plan-my-trip": "Plan my trip",
-        }).map(([key, label]) => (
-          <Link
-            onClick={() => set(false)}
-            key={key}
-            href={"/" + key}
-            className={key === "plan-my-trip" ? "pill" : ""}
-          >
-            {label}
-            {key === "plan-my-trip" && <ArrowUpRight size={18} />}
-          </Link>
-        ))}
-      </nav>
+      <dialog ref={modal} aria-label="Site navigation">
+        <button
+          className="toggle"
+          aria-label="Close menu"
+          onClick={() => modal.current?.close()}
+        >
+          Close <X />
+        </button>
+        <nav>{links}</nav>
+      </dialog>
     </>
   );
 }

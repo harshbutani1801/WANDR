@@ -1,6 +1,6 @@
 import { requireAccount } from "@/lib/auth";
 import Link from "next/link";
-import { review } from "../review";
+import Pipeline from "./pipeline";
 export default async function Admin({
   searchParams,
 }: {
@@ -18,8 +18,12 @@ export default async function Admin({
     .order("created_at", { ascending: false })
     .range((page - 1) * 30, page * 30 - 1);
   return (
-    <main className="wrap">
-      <Link href="/dashboard">← My account</Link>
+    <main className="wrap ops">
+      <details>
+        <summary>Staff navigation</summary>
+        <Link href="/dashboard">← My account</Link> ·{" "}
+        <Link href="/admin">Latest enquiries</Link>
+      </details>
       <h1>Enquiries {count}</h1>
       {query.failed && (
         <p role="alert">Update failed. Refresh and check the current status.</p>
@@ -28,45 +32,16 @@ export default async function Admin({
       {error ? (
         <p>Unable to load enquiries. Please reload.</p>
       ) : data.length ? (
-        data.map((r) => (
-          <article key={r.id}>
-            <strong>{r.contact.name}</strong> · {r.departure} · {r.status}
-            <p>{r.reference}</p>
-            <p>
-              {r.contact.email} · {r.contact.phone}
-            </p>
-            <details>
-              <summary>Review preferences</summary>
-              <pre className="whitespace-pre-wrap break-all">
-                {JSON.stringify(r.travel_request_preferences, null, 2)}
-              </pre>
-              {r.admin_notes.map((note, index) => (
-                <p key={index}>Internal · {note.body}</p>
-              ))}
-              {["New", "Contacted", "Under Review"].includes(r.status) && (
-                <form action={review}>
-                  <input type="hidden" name="req" value={r.id} />
-                  <label>
-                    Internal note
-                    <textarea name="note" maxLength={2000} />
-                  </label>
-                  <label>
-                    Next status
-                    <select name="stage">
-                      {r.status === "New" && <option>Contacted</option>}
-                      {r.status === "Under Review" ? (
-                        <option>Planning</option>
-                      ) : (
-                        <option>Under Review</option>
-                      )}
-                    </select>
-                  </label>
-                  <button>Update enquiry</button>
-                </form>
-              )}
-            </details>
-          </article>
-        ))
+        <Pipeline
+          records={data.map((r) => ({
+            ...r,
+            travel_request_preferences: Array.isArray(
+              r.travel_request_preferences,
+            )
+              ? r.travel_request_preferences[0]
+              : r.travel_request_preferences,
+          }))}
+        />
       ) : (
         <p>No enquiries yet.</p>
       )}

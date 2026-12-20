@@ -1,11 +1,15 @@
 import { session } from "@/lib/auth";
 import Planner from "./planner";
-import { categories } from "../content";
+import { categories, vibes } from "../content";
 export const metadata = { title: "Plan my trip" };
 export default async function Plan({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{
+    category?: string;
+    vibe?: string;
+    personality?: string;
+  }>;
 }) {
   const account = await session();
   const draft = account
@@ -15,9 +19,13 @@ export default async function Plan({
         .eq("owner_id", account.user.id)
         .maybeSingle()
     : null;
-  const { category = "mystery" } = await searchParams;
+  const {
+    category = "mystery",
+    vibe = "",
+    personality = "",
+  } = await searchParams;
   return (
-    <main className="panel">
+    <main className="passport">
       <Planner
         initial={
           draft?.data?.answers || {
@@ -34,10 +42,19 @@ export default async function Plan({
                   group: "Friends",
                 } as Record<string, string>
               )[category] || "",
+            vibe: vibes.some((v) => v[3] === vibe) ? vibe : "",
+            personality: [
+              "Independent",
+              "Adventurous",
+              "Relaxed",
+              "Social",
+            ].includes(personality)
+              ? personality
+              : "",
             country: "India",
             city: "Ahmedabad",
             state: "Gujarat",
-            adults: "1",
+            adults: category === "couple" ? "2" : "1",
             children: "0",
             email: account?.user.email || "",
           }
